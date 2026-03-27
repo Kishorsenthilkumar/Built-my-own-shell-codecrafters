@@ -7,7 +7,8 @@ def main():
 
     command=input()
     if command=='xyz':
-        print(f"{command}:command not found")
+        print(f"{command}: command not found")
+    print(f"{command}: command not found")
     pass
 
 
