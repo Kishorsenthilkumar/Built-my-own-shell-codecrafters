@@ -14,7 +14,11 @@ def main():
         elif command.startswith("echo"):
             print(command[5:])
         elif command.startswith("type"):
-            print(f"{command[5:]} is a shell builtin")
+            arg=command[5:]
+            if arg in ['exit','echo','type']:
+                print(f"{arg} is a shell builtin")
+            else:
+                print(f"{arg}: not found")
         else:
             print(f"{command}: command not found")
 
