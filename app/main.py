@@ -56,10 +56,10 @@ def main():
         
             
 
-            if (shutil.which(program)):
-               subprocess.run([program]+args)
-            else:
-               print(f"{command}: command not found")
+    
+            subprocess.run([program]+args,stdout=sys.stdout,stderr=sys.stderr)
+        
+               
         
        
 
