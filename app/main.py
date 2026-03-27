@@ -21,7 +21,7 @@ def main():
             arg=command[5:]
 
 
-            if arg in ['exit','echo','type']:
+            if arg in ['exit','echo','type','pwd']:
                 print(f"{arg} is a shell builtin")
 
             elif shutil.which(arg):
