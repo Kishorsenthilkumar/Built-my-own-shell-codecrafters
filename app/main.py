@@ -2,6 +2,7 @@ import sys
 import shutil
 import subprocess
 import os
+from pathlib import Path
 
 def main():
     while True:
@@ -18,6 +19,7 @@ def main():
             if not args:
                 continue
             path = args[0]
+            path=Path(path).resolve()
 
             if path.startswith("/"):
                 try:
