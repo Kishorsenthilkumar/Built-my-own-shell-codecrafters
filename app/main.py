@@ -51,15 +51,15 @@ def main():
             else:
                 print(f"{arg}: not found")
 
-        
+            continue
 
         
             
 
-            if (shutil.which(program)):
-                subprocess.run([program]+args)
-            else:
-                print(f"{command}: command not found")
+        if (shutil.which(program)):
+            subprocess.run([program]+args)
+        else:
+            print(f"{command}: command not found")
         
        
 
