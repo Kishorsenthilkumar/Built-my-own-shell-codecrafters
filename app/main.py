@@ -11,6 +11,10 @@ def main():
         
         command=input()
 
+        if command=="pwd":
+            print(os.getenv())
+            break
+
         if command=='exit':
             break
 
@@ -30,8 +34,7 @@ def main():
             else:
                 print(f"{arg}: not found")
 
-        if command=="pwd":
-            print(os.getenv())
+        
 
         else:
             parts=command.split()
