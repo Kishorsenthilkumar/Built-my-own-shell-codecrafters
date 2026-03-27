@@ -15,12 +15,17 @@ def main():
         program=parts[0]
         args=parts[1:]
 
-        try:
-          if program=="cd":
-            os.chdir("args")
-            continue
-        except FileNotFoundError:
-            print(f"cd: {args}: No such file or directory")
+        
+        if program=="cd":
+          if not args:
+              continue
+          path=args[0]
+
+          if path.startswith("/"):
+           try:
+              os.chdir(path)
+           except FileNotFoundError:
+              print(f"cd: {args}: No such file or directory")
 
         if command=="pwd":
          print(os.getcwd())
