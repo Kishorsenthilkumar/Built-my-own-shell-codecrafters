@@ -33,6 +33,7 @@ def main():
 
         elif command.startswith("echo"):
             print(command[5:])
+            continue
 
         elif command.startswith("type"):
             arg = command[5:]
