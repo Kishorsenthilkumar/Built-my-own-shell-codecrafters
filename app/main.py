@@ -17,10 +17,10 @@ def main():
 
         try:
           if program=="cd":
-            os.chdir(command[1:])
+            os.chdir(args)
             continue
         except FileNotFoundError:
-            print(f"cd: {command[1:]}: No such file or directory")
+            print(f"cd: {args}: No such file or directory")
 
         if command=="pwd":
          print(os.getcwd())
