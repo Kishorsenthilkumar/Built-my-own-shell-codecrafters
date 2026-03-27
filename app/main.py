@@ -10,8 +10,13 @@ def main():
         sys.stdout.write("$ ")
         
         command=input()
+
+        parts=command.split()
+        program=parts[0]
+        args=parts[1:]
+
         try:
-          if command=="cd":
+          if program=="cd":
             os.chdir(command[1:])
             continue
         except FileNotFoundError:
@@ -43,10 +48,8 @@ def main():
 
         
 
-        else:
-            parts=command.split()
-            program=parts[0]
-            args=parts[1:]
+        
+            
 
             if (shutil.which(program)):
                 subprocess.run([program]+args)
