@@ -4,62 +4,49 @@ import subprocess
 import os
 
 def main():
-    
-    
     while True:
         sys.stdout.write("$ ")
-        
-        command=input()
+        command = input()
 
-        parts=command.split()
-        program=parts[0]
-        args=parts[1:]
+        parts = command.split()
+        program = parts[0]
+        args = parts[1:]
 
-        
-        if program=="cd":
-          if not args:
-              continue
-          path=args[0]
+        if program == "cd":
+            if not args:
+                continue
+            path = args[0]
 
-          if path.startswith("/"):
-           try:
-              os.chdir(path)
-           except FileNotFoundError:
-              print(f"cd: {path}: No such file or directory")
+            if path.startswith("/"):
+                try:
+                    os.chdir(path)
+                except FileNotFoundError:
+                    print(f"cd: {path}: No such file or directory")
+            continue
 
-        if command=="pwd":
-         print(os.getcwd())
-         continue
-            
+        if command == "pwd":
+            print(os.getcwd())
+            continue
 
-        if command=='exit':
+        if command == 'exit':
             break
 
         elif command.startswith("echo"):
             print(command[5:])
 
         elif command.startswith("type"):
-            arg=command[5:]
+            arg = command[5:]
 
-
-            if arg in ['exit','echo','type','pwd']:
+            if arg in ['exit', 'echo', 'type', 'pwd']:
                 print(f"{arg} is a shell builtin")
-
             elif shutil.which(arg):
                 print(f"{arg} is {shutil.which(arg)}")
-
             else:
                 print(f"{arg}: not found")
-
             continue
 
-        
-            
+        subprocess.run([program] + args, stdout=sys.stdout, stderr=sys.stderr)
 
-    
-        subprocess.run([program]+args,stdout=sys.stdout,stderr=sys.stderr)
-        
-               
         
        
 
