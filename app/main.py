@@ -13,6 +13,7 @@ def main():
         try:
           if command=="cd":
             os.chdir(command[1:])
+            continue
         except FileNotFoundError:
             print(f"cd: {command[1:]}: No such file or directory")
 
