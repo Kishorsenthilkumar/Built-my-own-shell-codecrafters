@@ -9,6 +9,8 @@ def main():
         command = input()
 
         parts = command.split()
+        if not parts:
+            continue
         program = parts[0]
         args = parts[1:]
 
@@ -46,7 +48,10 @@ def main():
                 print(f"{arg}: not found")
             continue
 
-        subprocess.run([program] + args, stdout=sys.stdout, stderr=sys.stderr)
+        try:
+            subprocess.run([program] + args, stdout=sys.stdout, stderr=sys.stderr)
+        except FileNotFoundError:
+            print(f"{program}: command not found")
 
         
        
