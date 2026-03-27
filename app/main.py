@@ -13,6 +13,7 @@ def main():
 
         if command=="pwd":
             print(os.getcwd())
+            return
             
 
         if command=='exit':
