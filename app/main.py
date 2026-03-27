@@ -12,7 +12,7 @@ def main():
         command=input()
 
         if command=="pwd":
-            print(os.getenv())
+            print(os.getcwd())
             break
 
         if command=='exit':
