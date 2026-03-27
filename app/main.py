@@ -17,7 +17,7 @@ def main():
 
         try:
           if program=="cd":
-            os.chdir(args)
+            os.chdir("args")
             continue
         except FileNotFoundError:
             print(f"cd: {args}: No such file or directory")
