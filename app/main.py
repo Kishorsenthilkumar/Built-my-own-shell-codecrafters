@@ -25,7 +25,7 @@ def main():
            try:
               os.chdir(path)
            except FileNotFoundError:
-              print(f"cd: {args}: No such file or directory")
+              print(f"cd: {path}: No such file or directory")
 
         if command=="pwd":
          print(os.getcwd())
