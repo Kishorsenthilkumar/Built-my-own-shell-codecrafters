@@ -29,7 +29,7 @@ def main():
             else:
                 print(f"{arg}: not found")
         else:
-            print(f"{command}: command not found")
+            
             parts=command.split()
             program=parts[0]
             args=parts[1:]
@@ -37,7 +37,7 @@ def main():
             if (shutil.which(program)):
                 subprocess.run([program]+args)
             else:
-                print(f"{program}: command not found")
+                print(f"{command}: command not found")
 
         
 
