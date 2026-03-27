@@ -1,6 +1,7 @@
 import sys
 import shutil
 import subprocess
+import os
 
 def main():
     
@@ -38,6 +39,9 @@ def main():
                 subprocess.run([program]+args)
             else:
                 print(f"{command}: command not found")
+        
+        if command.startswith("pwd"):
+            print(os.getcwd())
 
         
 
