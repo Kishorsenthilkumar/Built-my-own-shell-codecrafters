@@ -10,10 +10,15 @@ def main():
         sys.stdout.write("$ ")
         
         command=input()
+        try:
+          if command=="cd":
+            os.chdir(command[1:])
+        except FileNotFoundError:
+            print(f"cd: {command[1:]}: No such file or directory")
 
         if command=="pwd":
-            print(os.getcwd())
-            continue
+         print(os.getcwd())
+         continue
             
 
         if command=='exit':
