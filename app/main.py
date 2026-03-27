@@ -57,7 +57,7 @@ def main():
             
 
     
-            subprocess.run([program]+args,stdout=sys.stdout,stderr=sys.stderr)
+        subprocess.run([program]+args,stdout=sys.stdout,stderr=sys.stderr)
         
                
         
