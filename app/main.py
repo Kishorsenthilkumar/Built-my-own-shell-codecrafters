@@ -29,8 +29,11 @@ def main():
 
             else:
                 print(f"{arg}: not found")
+
+        if command=="pwd":
+            print(os.getenv())
+
         else:
-            
             parts=command.split()
             program=parts[0]
             args=parts[1:]
@@ -40,8 +43,7 @@ def main():
             else:
                 print(f"{command}: command not found")
         
-        if command.startswith("pwd"):
-            print(os.getcwd())
+       
 
         
 
