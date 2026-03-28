@@ -34,6 +34,14 @@ readline.set_completer(
 )
 readline.parse_and_bind("tab: complete")
 
+def find_executable(program):
+    for directory in os.getenv("PATH","").split(os.pathsep):
+        os.path.join(directory,program)
+
+        if os.path.isfile(full_path) and os.access(full_path,os.X_OK):
+            return full_path
+    return None
+
 def main():
     while True:
         
@@ -89,9 +97,14 @@ def main():
                 print(f"{arg}: not found")
             continue
 
-        try:
-            subprocess.run([program] + args, stdout=sys.stdout, stderr=sys.stderr)
-        except FileNotFoundError:
+        path=find_executable(program)
+
+        if path:
+            try:
+                subprocess.run([path]+args,stdout=sys.stdout,stderr=sys.stderr)
+            except Exception:
+                print(f"{program}: command not found")
+        else:
             print(f"{program}: command not found")
 
         
