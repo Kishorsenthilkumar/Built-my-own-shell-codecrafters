@@ -12,7 +12,7 @@ def main():
         command = input()
         BUILTINS={"echo","cd","exit","type","pwd"}
 
-        readline.parse_and_bind("tab: complete")
+        readline.parse_and_bind("bind ^Irl_complete")
 
         #t = text typed so far, s = state (index of the match)
         # 1. Filter BUILTINS that start with 't' and add a space
