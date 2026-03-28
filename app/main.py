@@ -41,7 +41,7 @@ def main():
             break
 
         elif command.startswith("echo"):
-            print("".join(args))
+            print(" ".join(args))
             continue
 
         elif command.startswith("type"):
