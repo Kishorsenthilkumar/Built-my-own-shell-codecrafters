@@ -14,7 +14,7 @@ BUILTINS={"echo","cd","exit","type","pwd"}
 # 1. Filter BUILTINS that start with 't' and add a space
 # 2. Add [None] to signal the end of suggestions
 # 3. Return the s-th item from that list
-readline.set_completer(lambda t,s :([c+" " for c in BUILTINS if c.startswith(t)])+[None])[s]
+readline.set_completer(lambda t,s :([c+" " for c in BUILTINS if c.startswith(t)]+[None])[s])
 readline.parse_and_bind("tab: complete")
 
 def main():
