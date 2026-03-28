@@ -17,7 +17,7 @@ directories=paths.split(":")
 for directory in directories:
     if os.path.exists(directory):
         dirlist=os.listdir(directory)
-        AUTO_COMPLETEARRAY+=dirlist
+        AUTO_COMPLETEARRAY.update(dirlist)
 
 
 
