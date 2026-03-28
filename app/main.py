@@ -18,6 +18,7 @@ def main():
 
         if ">" in args or "1>" in args:
             os.system(command)
+            continue
 
         if program == "cd":
             if not args:
