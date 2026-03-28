@@ -34,7 +34,7 @@ def main():
     while True:
         sys.stdout.write("$ ")
         command = input()
-        
+        sys.stdout.flush()
 
         parts = shlex.split(command) #handles quotes and escape character correctly - for shell behaviour
         if not parts:
