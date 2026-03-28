@@ -32,7 +32,7 @@ readline.parse_and_bind("tab: complete")
 
 def main():
     while True:
-        sys.stdout.write("$ ")
+        
         command = input("$ ")
         
 
