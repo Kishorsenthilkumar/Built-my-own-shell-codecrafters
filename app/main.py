@@ -16,7 +16,7 @@ def main():
         program = parts[0]
         args = parts[1:]
 
-        if ">" in args or "1>" in args or "2>" in args or ">>" in args:
+        if ">" in args or "1>" in args or "2>" in args or ">>" in args or "1>>" in args:
             os.system(command)
             continue
 
