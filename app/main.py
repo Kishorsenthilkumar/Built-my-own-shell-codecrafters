@@ -6,7 +6,18 @@ from pathlib import Path
 import shlex
 import readline
 
+paths=os.getenv("PATH","")
+
+
 BUILTINS={"echo","cd","exit","type","pwd"}
+AUTO_COMPLETEARRAY=BUILTINS.copy()
+
+directories=paths.split(":")
+
+for directory in directories:
+    if os.path.exists(directory):
+        dirlist=os.listdir(directory)
+        AUTO_COMPLETEARRAY+=dirlist
 
 
 
