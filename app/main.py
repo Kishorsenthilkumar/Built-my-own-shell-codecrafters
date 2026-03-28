@@ -33,8 +33,8 @@ readline.parse_and_bind("tab: complete")
 def main():
     while True:
         sys.stdout.write("$ ")
-        command = input()
-        sys.stdout.flush()
+        command = input("$ ")
+        
 
         parts = shlex.split(command) #handles quotes and escape character correctly - for shell behaviour
         if not parts:
