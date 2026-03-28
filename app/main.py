@@ -3,13 +3,14 @@ import shutil
 import subprocess
 import os
 from pathlib import Path
+import shlex
 
 def main():
     while True:
         sys.stdout.write("$ ")
         command = input()
 
-        parts = command.split()
+        parts = shlex.split(command) #handles quotes correctly
         if not parts:
             continue
         program = parts[0]
