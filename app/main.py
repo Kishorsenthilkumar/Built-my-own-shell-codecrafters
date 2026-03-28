@@ -19,15 +19,17 @@ def main():
             if not args:
                 continue
             path = args[0]
-            path = Path(path).resolve()
 
-            if path.startswith("/"):
-                try:
-                    os.chdir(path)
-                except FileNotFoundError:
-                    print(f"cd: {path}: No such file or directory")
-                except Exception as e:
-                    print(f"cd: error: {e}")
+            if path.startswith("~"):
+                path=os.path.expanduser(path)
+            if path.startswith("."):
+                path=Path(path).resolve()
+            else:
+                path=Path(path).expanduser().resolve()
+            try:
+                os.chdir(path)
+            except FileNotFoundError:
+                print(f"cd: {path}: No such file or directory")
             continue
 
         if command == "pwd":
