@@ -15,9 +15,13 @@ AUTO_COMPLETEARRAY=BUILTINS.copy()
 directories=paths.split(":")
 
 for directory in directories:
-    if os.path.exists(directory) or os.access(directory, os.X_OK) or os.path.isfile(directory):
-        dirlist=os.listdir(directory)
-        AUTO_COMPLETEARRAY+=dirlist
+    if not os.path.isdir(directory):
+        continue
+    for file in os.listdir(directory):
+        full_path=os.path.join(directory,file)
+
+        if os.path.isfile(full_path) and os.path.access(full_path,os.X_OK):
+            AUTO_COMPLETEARRAY.append(file)
 
 
 
