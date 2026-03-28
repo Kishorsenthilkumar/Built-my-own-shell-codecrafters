@@ -9,7 +9,7 @@ import readline
 paths=os.getenv("PATH","")
 
 
-BUILTINS={"echo","cd","exit","type","pwd"}
+BUILTINS=["echo","cd","exit","type","pwd"]
 AUTO_COMPLETEARRAY=BUILTINS.copy()
 
 directories=paths.split(":")
@@ -17,7 +17,7 @@ directories=paths.split(":")
 for directory in directories:
     if os.path.exists(directory):
         dirlist=os.listdir(directory)
-        AUTO_COMPLETEARRAY.update(dirlist)
+        AUTO_COMPLETEARRAY+=dirlist
 
 
 
