@@ -6,19 +6,22 @@ from pathlib import Path
 import shlex
 import readline
 
+BUILTINS={"echo","cd","exit","type","pwd"}
+
+
+
+#t = text typed so far, s = state (index of the match)
+# 1. Filter BUILTINS that start with 't' and add a space
+# 2. Add [None] to signal the end of suggestions
+# 3. Return the s-th item from that list
+readline.set_completer(lambda t,s :([c+" " for c in BUILTINS if c.startswith(t)])+[None])[s]
+readline.parse_and_bind("tab: complete")
+
 def main():
     while True:
         sys.stdout.write("$ ")
         command = input()
-        BUILTINS={"echo","cd","exit","type","pwd"}
-
-        readline.parse_and_bind("bind ^Irl_complete")
-
-        #t = text typed so far, s = state (index of the match)
-        # 1. Filter BUILTINS that start with 't' and add a space
-        # 2. Add [None] to signal the end of suggestions
-        # 3. Return the s-th item from that list
-        readline.set_completer(lambda t,s :([c+" " for c in BUILTINS if c.startswith(t)])+[None])[s]
+        
 
         parts = shlex.split(command) #handles quotes and escape character correctly - for shell behaviour
         if not parts:
