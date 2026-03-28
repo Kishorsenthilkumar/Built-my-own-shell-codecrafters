@@ -10,11 +10,14 @@ def main():
         sys.stdout.write("$ ")
         command = input()
 
-        parts = shlex.split(command) #handles quotes correctly
+        parts = shlex.split(command) #handles quotes and escape character correctly - for shell behaviour
         if not parts:
             continue
         program = parts[0]
         args = parts[1:]
+
+        if ">" in args or "1>" in args:
+            os.system(command)
 
         if program == "cd":
             if not args:
