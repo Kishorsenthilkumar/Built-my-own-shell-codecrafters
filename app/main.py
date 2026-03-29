@@ -49,6 +49,7 @@ def _completer(text, state):
 
 
 readline.set_completer(_completer)
+readline.set_completer_delims(readline.get_completer_delims().replace("-", ""))
 readline.parse_and_bind("tab: complete")
 
 def find_executable(program):
