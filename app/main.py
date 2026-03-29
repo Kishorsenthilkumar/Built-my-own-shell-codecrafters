@@ -20,7 +20,7 @@ for directory in directories:
     for file in os.listdir(directory):
         full_path=os.path.join(directory,file)
 
-        if os.path.isfile(full_path) and os.path.access(full_path,os.X_OK):
+        if os.path.isfile(full_path) and os.access(full_path,os.X_OK):
             AUTO_COMPLETEARRAY.append(file)
 
 
