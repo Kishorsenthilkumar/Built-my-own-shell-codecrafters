@@ -25,18 +25,35 @@ for directory in directories:
 
 
 
-#t = text typed so far, s = state (index of the match)
-# 1. Filter BUILTINS that start with 't' and add a space
-# 2. Add [None] to signal the end of suggestions
-# 3. Return the s-th item from that list
-readline.set_completer(
-    lambda t, s: ([c + " " for c in sorted(set(AUTO_COMPLETEARRAY)) if c.startswith(t)] + [None])[s]
-)
+def _completer(text, state):
+    line = readline.get_line_buffer()
+    begidx = readline.get_begidx()
+    prefix = line[:begidx]
+    parts = prefix.split()
+
+    if len(parts) <= 1 and not prefix.endswith(" "):
+        matches = [
+            c + " "
+            for c in sorted(set(AUTO_COMPLETEARRAY))
+            if c.startswith(text)
+        ]
+    else:
+        matches = [
+            name + " "
+            for name in sorted(
+                {p.name for p in Path.cwd().iterdir() if p.name.startswith(text)}
+            )
+        ]
+    matches.append(None)
+    return matches[state]
+
+
+readline.set_completer(_completer)
 readline.parse_and_bind("tab: complete")
 
 def find_executable(program):
     for directory in os.getenv("PATH","").split(os.pathsep):
-        os.path.join(directory,program)
+        full_path = os.path.join(directory, program)
 
         if os.path.isfile(full_path) and os.access(full_path,os.X_OK):
             return full_path
